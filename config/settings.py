@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'locations',
     'employers',
     'companies',
+    'jobseekers',
 
     'rest_framework',
 ]
