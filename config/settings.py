@@ -45,6 +45,7 @@ INSTALLED_APPS = [
 
     'core',
     'locations',
+    'employers',
 
     'rest_framework',
 ]
@@ -138,3 +139,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Authentication config
 
 AUTH_USER_MODEL = 'core.CustomUser'
+
+
+# Media files (Uploaded by users)
+
+MEDIA_URL = 'media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

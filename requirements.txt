@@ -3,6 +3,7 @@ Django==5.2.6
 django-environ==0.12.0
 django-types==0.22.0
 djangorestframework==3.16.1
+pillow==11.3.0
 psycopg==3.2.10
 sqlparse==0.5.3
 types-psycopg2==2.9.21.20250809
