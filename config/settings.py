@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'core',
+    'locations',
 
     'rest_framework',
 ]
