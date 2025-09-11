@@ -28,14 +28,12 @@ class JobSeeker(models.Model):
     JOB_SEEKER_MILITARY_SERVICE_STATUS_EDUCATIONAL_EXEMPTION = "ed"
     JOB_SEEKER_MILITARY_SERVICE_STATUS_ONGOING = "o"
     JOB_SEEKER_MILITARY_SERVICE_STATUS_NOT_SERVED_YET = "n"
-    JOB_SEEKER_MILITARY_SERVICE_STATUS_UNKNOWN = "u"
     JOB_SEEKER_MILITARY_SERVICE_STATUS = [
         (JOB_SEEKER_MILITARY_SERVICE_STATUS_COMPLETED, _("Completed")),
         (JOB_SEEKER_MILITARY_SERVICE_STATUS_EXEMPTED, _("Exempted")),
         (JOB_SEEKER_MILITARY_SERVICE_STATUS_EDUCATIONAL_EXEMPTION, _("Educational Exemption")),
         (JOB_SEEKER_MILITARY_SERVICE_STATUS_ONGOING, _("Ongoing")),
-        (JOB_SEEKER_MILITARY_SERVICE_STATUS_NOT_SERVED_YET, _("Not Served Yet")),
-        (JOB_SEEKER_MILITARY_SERVICE_STATUS_UNKNOWN, _("Unknown")),
+        (JOB_SEEKER_MILITARY_SERVICE_STATUS_NOT_SERVED_YET, _("Not Served Yet"))
     ]
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="job_seeker", verbose_name=_("User"))
@@ -46,7 +44,7 @@ class JobSeeker(models.Model):
     gender = models.CharField(max_length=1, choices=JOB_SEEKER_GENDER, default=JOB_SEEKER_GENDER_UNKNOWN, verbose_name=_("Gender"))
     birth_date = models.DateField(blank=True, null=True, verbose_name=_("Birth Date"))
     bio = models.TextField(blank=True, verbose_name=_("Bio"))
-    military_service_status = models.CharField(max_length=2, choices=JOB_SEEKER_MILITARY_SERVICE_STATUS, default=JOB_SEEKER_MILITARY_SERVICE_STATUS_UNKNOWN, verbose_name=_("Military Service Status"))
+    military_service_status = models.CharField(max_length=2, choices=JOB_SEEKER_MILITARY_SERVICE_STATUS, blank=True, verbose_name=_("Military Service Status"))
     is_foreigner = models.BooleanField(default=False, verbose_name=_("Is Foreigner"))
     is_disabled = models.BooleanField(default=False, verbose_name=_("Is Disabled"))
     resume = models.FileField(upload_to="jobseekers/resumes/", blank=True, null=True, validators=[FileExtensionValidator(allowed_extensions=["pdf", "doc", "docx"])], verbose_name=_("Resume"))
@@ -161,7 +159,7 @@ class JobSeekerExperience(models.Model):
 
 
 class JobApplication(models.Model):
-    JOB_APPLICATION_STATUS_SUBMITTED   = "s"
+    JOB_APPLICATION_STATUS_SUBMITTED = "s"
     JOB_APPLICATION_STATUS_UNDER_REVIEW = "u"
     JOB_APPLICATION_STATUS_ACCEPTED = "a"
     JOB_APPLICATION_STATUS_REJECTED = "r"

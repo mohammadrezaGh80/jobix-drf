@@ -20,3 +20,4 @@ class CustomUserAdmin(UserAdmin):
             'fields': ('email', 'first_name', 'last_name', 'phone', 'password1', 'password2'),
         }),
     )
+    list_per_page = 10

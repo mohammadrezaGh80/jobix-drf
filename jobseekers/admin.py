@@ -4,7 +4,7 @@ from . import models
 
 @admin.register(models.JobSeeker)
 class JobSeekerAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "city", "martial_status", "military_service_status", "is_foreigner", "is_disabled", "created_datetime", "modified_datetime")
+    list_display = ("id", "user", "gender", "city", "martial_status", "military_service_status", "is_foreigner", "is_disabled", "created_datetime", "modified_datetime")
     ordering = ("-created_datetime",)
     list_per_page = 10
 

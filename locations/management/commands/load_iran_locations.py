@@ -20,7 +20,7 @@ class Command(BaseCommand):
         )
 
     def load_provinces(self):
-        self.stdout.write('Loading provinces from API...')
+        self.stdout.write(self.style.HTTP_INFO('Loading provinces from API...'))
         
         try:
             response = requests.get('https://iran-locations-api.ir/api/v1/fa/states')
@@ -35,9 +35,9 @@ class Command(BaseCommand):
             if all_provinces:
                 self.stdout.write(f'Creating {len(all_provinces)} provinces in database...')
                 Province.objects.bulk_create(all_provinces, ignore_conflicts=True)
-                self.stdout.write(f'Successfully created {len(all_provinces)} provinces.\n')
+                self.stdout.write(self.style.SUCCESS(f'Successfully created {len(all_provinces)} provinces.\n'))
             else:
-                self.stdout.write('No provinces to create.\n')
+                self.stdout.write(self.style.WARNING('No provinces to create.\n'))
             
         except requests.exceptions.RequestException as e:
             self.stdout.write(
@@ -46,7 +46,7 @@ class Command(BaseCommand):
             raise
 
     def load_cities(self):
-        self.stdout.write('Loading cities from API...')
+        self.stdout.write(self.style.HTTP_INFO('Loading cities from API...'))
         
         provinces = Province.objects.all()
         all_cities = []
@@ -73,6 +73,6 @@ class Command(BaseCommand):
         if all_cities:
             self.stdout.write(f'Creating {len(all_cities)} cities in database...')
             City.objects.bulk_create(all_cities, ignore_conflicts=True)
-            self.stdout.write(f'Successfully created {len(all_cities)} cities.\n')
+            self.stdout.write(self.style.SUCCESS(f'Successfully created {len(all_cities)} cities.\n'))
         else:
-            self.stdout.write('No cities to create.\n')
+            self.stdout.write(self.style.WARNING('No cities to create.\n'))
